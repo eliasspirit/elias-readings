@@ -104,33 +104,39 @@ input:focus,select:focus{border-color:var(--gold)}
 @keyframes fl{0%{opacity:0;transform:translateY(0) scale(1)}40%{opacity:.9}100%{opacity:0;transform:translateY(-14px) scale(1.04)}}
 
 /* cinema */
-.cin{position:fixed;inset:0;z-index:60;background:#04070f;display:none;overflow:hidden}
-.cin.on{display:block}
-.cin .bgi{position:absolute;inset:-6%;background:url(assets/portrait.jpg) center 18%/cover no-repeat;
-  animation:kbr 26s ease-in-out infinite alternate;filter:saturate(.95) contrast(1.04)}
-@keyframes kbr{from{transform:scale(1.02) translateY(0)}to{transform:scale(1.13) translateY(-1.6%)}}
-.cin .veil{position:absolute;inset:0;background:
-  radial-gradient(ellipse at 50% 22%,rgba(217,185,106,.16),transparent 55%),
-  linear-gradient(180deg,rgba(4,7,15,.35) 0%,rgba(4,7,15,.55) 42%,rgba(4,7,15,.94) 78%,#04070f 100%)}
-.sweep{position:absolute;inset:0;overflow:hidden;pointer-events:none}
-.sweep::before{content:"";position:absolute;top:-30%;bottom:-30%;width:32%;left:-40%;
-  background:linear-gradient(90deg,transparent,rgba(242,221,166,.16),transparent);transform:skewX(-12deg);
-  animation:sw 7s ease-in-out infinite}
-@keyframes sw{0%{left:-40%}55%{left:110%}100%{left:110%}}
-.cin .cap{position:absolute;inset-inline:20px;bottom:118px;max-height:46vh;overflow-y:auto;text-align:center;
-  -webkit-mask-image:linear-gradient(180deg,transparent 0,#000 7%,#000 88%,transparent 100%);
-  mask-image:linear-gradient(180deg,transparent 0,#000 7%,#000 88%,transparent 100%)}
-.cin .cap p{font-size:clamp(17px,4.5vw,22px);line-height:2;margin:0 0 14px;color:rgba(226,219,204,.34);transition:color .3s}
-.cin .cap p.on{color:#f6efdf}
-.cin .cap p.done{color:rgba(226,219,204,.55)}
-.cin .bar{position:absolute;inset-inline:16px;bottom:92px;height:3px;background:rgba(242,221,166,.15);border-radius:3px;overflow:hidden}
-.cin .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#d9b96a,#f2dda6)}
-.cin .ctl{position:absolute;inset-inline:16px;bottom:28px;display:flex;align-items:center;gap:12px}
-.cin .ctl button{border:1px solid var(--line);background:rgba(11,16,32,.7);color:var(--gold2);border-radius:50%;
-  width:46px;height:46px;display:grid;place-items:center;font-size:15px;backdrop-filter:blur(4px)}
-.cin .ctl .ttl{color:var(--gold);font-family:Arial,sans-serif;font-size:12px;letter-spacing:1px;flex:1}
-.cin .topx{position:absolute;top:18px;inset-inline-end:16px;z-index:3}
-.cin .topx button{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:rgba(11,16,32,.75);color:var(--gold2);font-size:20px}
+.call{position:fixed;inset:0;z-index:70;background:#04070f;display:none;overflow:hidden}
+.call.on{display:block}
+.call .vid{position:absolute;inset:-3%}
+.call .vid img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity 1.1s ease;display:block}
+.call .vid img.a{opacity:1;object-position:50% 24%;animation:cba 22s ease-in-out infinite alternate}
+.call .vid img.b{opacity:0;object-position:50% 20%;animation:cbb 26s ease-in-out infinite alternate}
+.call .vid.cut img.a{opacity:0}
+.call .vid.cut img.b{opacity:1}
+@keyframes cba{from{transform:scale(1.02) translate3d(0,0,0)}to{transform:scale(1.1) translate3d(-1.2%,-1%,0)}}
+@keyframes cbb{from{transform:scale(1.12) translate3d(1%,0,0)}to{transform:scale(1.03) translate3d(-.5%,1%,0)}}
+.call .vig{position:absolute;inset:0;pointer-events:none;background:
+  radial-gradient(ellipse at 50% 40%,transparent 38%,rgba(4,7,15,.5) 100%),
+  linear-gradient(180deg,rgba(4,7,15,.6) 0%,transparent 20%,transparent 56%,rgba(4,7,15,.82) 100%)}
+.call .cprog{position:absolute;top:0;inset-inline:0;height:3px;background:rgba(242,221,166,.14)}
+.call .cprog i{display:block;height:100%;width:0;background:linear-gradient(90deg,#d9b96a,#f2dda6);transition:width .3s}
+.ctop{position:absolute;top:3px;inset-inline:0;padding:14px 16px 24px;display:flex;align-items:center;gap:10px;background:linear-gradient(180deg,rgba(4,7,15,.78),transparent)}
+.cwho b{display:block;color:var(--gold2);font-size:15px;letter-spacing:1.5px;font-weight:normal}
+.cwho span{display:block;color:rgba(232,227,214,.78);font-family:Arial,sans-serif;font-size:11px;margin-top:3px}
+.ctimer{margin-inline-start:auto;font-family:Arial,sans-serif;font-size:12.5px;color:var(--gold);background:rgba(11,16,32,.62);border:1px solid var(--line);padding:5px 11px;border-radius:20px}
+.ring{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;background:rgba(4,7,15,.6);transition:opacity .5s}
+.ring.off{opacity:0;pointer-events:none}
+.rav{width:108px;height:108px;border-radius:50%;overflow:hidden;border:2px solid rgba(242,221,166,.85);animation:cpulse 1.7s ease-in-out infinite}
+.rav img{width:100%;height:100%;object-fit:cover;object-position:50% 22%}
+@keyframes cpulse{0%,100%{box-shadow:0 0 0 0 rgba(217,185,106,.35)}50%{box-shadow:0 0 0 16px rgba(217,185,106,0)}}
+.rtx{color:var(--gold2);font-size:15px;letter-spacing:.5px}
+.subs{position:absolute;inset-inline:16px;bottom:118px;text-align:center;pointer-events:none}
+.subs p{display:inline-block;margin:0;background:rgba(4,7,15,.6);backdrop-filter:blur(3px);border-radius:14px;padding:10px 16px;
+  font-size:clamp(17px,4.6vw,21px);line-height:1.85;color:#f7f1e2;text-shadow:0 2px 10px rgba(0,0,0,.6)}
+.cbar{position:absolute;inset-inline:0;bottom:0;padding:16px 0 26px;display:flex;justify-content:center;gap:16px;background:linear-gradient(0deg,rgba(4,7,15,.9),transparent)}
+.rnd{width:62px;height:62px;border-radius:50%;border:1px solid var(--line);background:rgba(20,28,48,.85);color:var(--gold2);
+  font-size:11.5px;font-family:Arial,sans-serif;backdrop-filter:blur(6px)}
+.rnd.off{background:rgba(72,78,90,.85);color:#e3e7ee}
+.rnd.end{background:#b03b32;border-color:#e0645a;color:#fff}
 
 .foot{text-align:center;color:var(--muted);font-family:Arial,sans-serif;font-size:11px;line-height:1.9;margin-top:30px}
 .foot a{color:var(--gold);text-decoration:none}
@@ -204,16 +210,25 @@ input:focus,select:focus{border-color:var(--gold)}
   <div class="foot" id="foot">كل القراءات مجانية بالكامل. توقعات شخصية من إلياس سبيريت.</div>
 </div>
 
-<div class="cin" id="cin">
-  <div class="bgi"></div>
-  <div class="veil"></div>
-  <div class="sweep"></div>
-  <div class="topx"><button id="phtClose" aria-label="Close">✕</button></div>
-  <div class="cap" id="capTxt"></div>
-  <div class="bar"><i id="barIn"></i></div>
-  <div class="ctl">
-    <button id="playBtn">إيقاف</button>
-    <div class="ttl" id="cinTitle">إلياس عم يقرأ لك</div>
+<div class="call" id="call">
+  <div class="vid" id="vid">
+    <img class="a" src="assets/portrait.jpg" alt="ELIAS SPIRIT">
+    <img class="b" src="assets/face.jpg" alt="ELIAS SPIRIT">
+  </div>
+  <div class="vig"></div>
+  <div class="cprog"><i id="cProgIn"></i></div>
+  <div class="ctop">
+    <div class="cwho"><b>ELIAS SPIRIT</b><span id="cStatus">مكالمة فيديو</span></div>
+    <div class="ctimer" id="cTimer">00:00</div>
+  </div>
+  <div class="ring" id="cRing">
+    <div class="rav"><img src="assets/face.jpg" alt="ELIAS SPIRIT"></div>
+    <div class="rtx" id="cRingTx">عم يتصل...</div>
+  </div>
+  <div class="subs" id="subs"></div>
+  <div class="cbar">
+    <button class="rnd" id="cMute"><span id="cMuteTx">الصوت</span></button>
+    <button class="rnd end" id="cEnd"><span id="cEndTx">إنهاء</span></button>
   </div>
 </div>
 
@@ -231,7 +246,7 @@ ar:{dir:"rtl",tag:"قراءة الأبراج والتاروت · ELIAS SPIRIT",
  lDob:"تاريخ الميلاد: اليوم، الشهر، السنة",
  fGo:"افتح قراءتي",errName:"اكتب اسم أو اسم مستعار",errDate:"تاريخ الميلاد مو صحيح",
  tabToday:"قراءة اليوم",tabWeek:"هالأسبوع",tabMonth:"هالشهر",tabTarot:"ورقة التاروت",
- watch:"شاهد واسمع",heroSub:"إلياس عم يقرأ لك شخصياً",
+ watch:"مكالمة فيديو مع إلياس",callTag:"مكالمة فيديو",calling:"عم يتصل...",connected:"المكالمة شغالة",endCall:"إنهاء",mute:"الصوت",unmute:"مكتوم",callEnd:"خلصت القراءة. بتمنى تكون فهمت شي بيفيدك.",heroSub:"إلياس عم يقرأ لك شخصياً",
  lblSign:"برجك",lblBorn:"مواليد",lblCard:"الورقة",pick:"نقي ورقة من هالثلاث",
  tarotTxt:"إلياس حاطط ثلاث أوراق مقلوبة. نقي وحدة منهن، وهو بيفرجيك الورقة ويشرحلك كل شي عنها.",
  cardNote:"الورقة اللي نقيها",again:"نقي من جديد",sep:"قراءة إلياس",
@@ -249,7 +264,7 @@ en:{dir:"ltr",tag:"HOROSCOPE & TAROT · ELIAS SPIRIT",
  lDob:"Birth date: day, month, year",
  fGo:"Open my reading",errName:"Write a name or nickname",errDate:"That birth date is not valid",
  tabToday:"Today",tabWeek:"This week",tabMonth:"This month",tabTarot:"Tarot card",
- watch:"Watch and listen",heroSub:"Elias is reading for you personally",
+ watch:"Video call with Elias",callTag:"Video call",calling:"Calling...",connected:"Call in progress",endCall:"End",mute:"Sound",unmute:"Muted",callEnd:"That is the reading. I hope something in it helps you.",heroSub:"Elias is reading for you personally",
  lblSign:"Your sign",lblBorn:"Born",lblCard:"The card",pick:"Pick one of these three",
  tarotTxt:"Elias has placed three cards face down. Pick one, and he will show you the card and explain everything about it.",
  cardNote:"The card you picked",again:"Draw again",sep:"Elias reading",
@@ -267,7 +282,7 @@ de:{dir:"ltr",tag:"HOROSKOP & TAROT · ELIAS SPIRIT",
  lDob:"Geburtsdatum: Tag, Monat, Jahr",
  fGo:"Meine Lesung öffnen",errName:"Schreib einen Namen oder ein Pseudonym",errDate:"Dieses Geburtsdatum ist nicht gültig",
  tabToday:"Heute",tabWeek:"Diese Woche",tabMonth:"Dieser Monat",tabTarot:"Tarotkarte",
- watch:"Ansehen und hören",heroSub:"Elias liest persönlich für dich",
+ watch:"Videoanruf mit Elias",callTag:"Videoanruf",calling:"Wird angerufen...",connected:"Anruf läuft",endCall:"Beenden",mute:"Ton",unmute:"Stumm",callEnd:"Das war die Lesung. Ich hoffe, etwas davon hilft dir.",heroSub:"Elias liest persönlich für dich",
  lblSign:"Dein Zeichen",lblBorn:"Geboren",lblCard:"Die Karte",pick:"Wähle eine von diesen drei",
  tarotTxt:"Elias hat drei Karten verdeckt gelegt. Wähle eine, und er zeigt dir die Karte und erklärt alles darüber.",
  cardNote:"Die Karte, die du gewählt hast",again:"Neu ziehen",sep:"Elias liest",
@@ -360,8 +375,9 @@ function setLang(l){
  $("fNote").textContent=UI[l].note;
  $("watchTx").textContent=UI[l].watch;
  $("heroSub").textContent=UI[l].heroSub;
- $("cinTitle").textContent=UI[l].cinTitle;
- $("phtClose").setAttribute("aria-label",UI[l].close);
+ $("cRingTx").textContent=UI[l].calling;
+ $("cEndTx").textContent=UI[l].endCall;
+ $("cMuteTx").textContent=UI[l].mute;
  buildMonths();
  markLang();
  if(P){
@@ -434,67 +450,99 @@ function renderTarot(){
  var ag=$("againBtn"); if(ag) ag.addEventListener("click",function(){ drawTarot(); });
 }
 
-/* ================= CINEMA + VOICE ================= */
-var CIN={paras:[],idx:0,on:false,paused:false,utt:null,timer:null,sec:0};
-function splitSent(t){ return t; }
-function openCin(paras,title){
- CIN.paras=paras; CIN.idx=0; CIN.on=true; CIN.paused=false;
- $("cin").classList.add("on");
- $("playBtn").textContent=UI[L].pause;
- if(title) $("cinTitle").textContent=title;
- var cap=$("capTxt"), h="", i;
- for(i=0;i<paras.length;i++) h+='<p data-i="'+i+'">'+esc(paras[i])+'</p>';
- cap.innerHTML=h;
- $("barIn").style.width="0%";
- startPara(0);
+/* ================= VIDEO CALL ================= */
+var CALL={list:[],idx:0,on:false,muted:false,utt:null,timer:null,tick:null,cutTimer:null,sec:0,cut:0};
+function sentsOf(t){ return String(t).split(/(?<=[.!?\u061F])\s+/).filter(function(x){return x.trim().length>0;}); }
+function openCall(paras){
+ var i,j,ss; CALL.list=[];
+ for(i=0;i<paras.length;i++){ ss=sentsOf(paras[i]); for(j=0;j<ss.length;j++) CALL.list.push(ss[j]); }
+ CALL.idx=0; CALL.on=true; CALL.muted=false; CALL.sec=0; CALL.cut=0;
+ clearInterval(CALL.tick); clearInterval(CALL.cutTimer);
+ $("call").classList.add("on");
+ $("vid").classList.remove("cut");
+ $("cRing").classList.remove("off");
+ $("cStatus").textContent=UI[L].callTag;
+ $("cRingTx").textContent=UI[L].calling;
+ $("cMuteTx").textContent=UI[L].mute;
+ $("cEndTx").textContent=UI[L].endCall;
+ $("cMute").classList.remove("off");
+ $("cTimer").textContent="00:00";
+ $("cProgIn").style.width="0%";
+ $("subs").innerHTML="";
+ CALL.cutTimer=setInterval(function(){
+  if(!CALL.on) return;
+  CALL.cut=1-CALL.cut;
+  if(CALL.cut) $("vid").classList.add("cut"); else $("vid").classList.remove("cut");
+ },9000);
+ setTimeout(function(){
+  if(!CALL.on) return;
+  $("cRing").classList.add("off");
+  $("cStatus").textContent=UI[L].connected;
+  CALL.tick=setInterval(function(){
+   CALL.sec++;
+   var m=Math.floor(CALL.sec/60), sc=CALL.sec%60;
+   $("cTimer").textContent=(m<10?"0":"")+m+":"+(sc<10?"0":"")+sc;
+  },1000);
+  startSent(0);
+ },1700);
 }
-function closeCin(){
- CIN.on=false; CIN.paused=false; stopVoice();
- $("cin").classList.remove("on");
+function endCall(){
+ CALL.on=false; CALL.muted=false;
+ stopVoice();
+ if(CALL.tick){ clearInterval(CALL.tick); CALL.tick=null; }
+ if(CALL.cutTimer){ clearInterval(CALL.cutTimer); CALL.cutTimer=null; }
+ $("call").classList.remove("on");
+ $("vid").classList.remove("cut");
 }
 function stopVoice(){
  try{ if(window.speechSynthesis) window.speechSynthesis.cancel(); }catch(e){}
- if(CIN.timer){ clearTimeout(CIN.timer); CIN.timer=null; }
+ if(CALL.timer){ clearTimeout(CALL.timer); CALL.timer=null; }
 }
-function startPara(i){
- if(!CIN.on) return;
+function startSent(i){
+ if(!CALL.on || CALL.muted) return;
  stopVoice();
- var ps=$("capTxt").querySelectorAll("p");
- if(i>=CIN.paras.length){ $("barIn").style.width="100%"; return; }
- CIN.idx=i;
- var k;
- for(k=0;k<ps.length;k++){ ps[k].className = k<i?"done":(k===i?"on":""); }
- try{ ps[i].scrollIntoView({block:"center",behavior:"smooth"}); }catch(e){}
- $("barIn").style.width=Math.round(((i+1)/CIN.paras.length)*100)+"%";
- var text=CIN.paras[i];
+ if(i>=CALL.list.length){
+  $("cProgIn").style.width="100%";
+  $("subs").innerHTML="<p>"+esc(UI[L].callEnd)+"</p>";
+  return;
+ }
+ CALL.idx=i;
+ var text=CALL.list[i];
+ $("subs").innerHTML="<p>"+esc(text)+"</p>";
+ $("cProgIn").style.width=Math.round(((i+1)/CALL.list.length)*100)+"%";
  var words=text.split(/\s+/).length;
- var estMs=Math.max(2600, words*430);
+ var estMs=Math.max(2100, words*430);
  var t0=Date.now();
  var advanced=false;
- function next(){ if(advanced) return; advanced=true; if(CIN.on && !CIN.paused) startPara(i+1); }
+ function next(){ if(advanced) return; advanced=true; if(CALL.on && !CALL.muted) startSent(i+1); }
  function earlyNext(){
   var el=Date.now()-t0;
-  if(el < estMs*0.4){ if(CIN.timer) clearTimeout(CIN.timer); CIN.timer=setTimeout(next, Math.max(600, estMs-el)); }
+  if(el < estMs*0.4){ if(CALL.timer) clearTimeout(CALL.timer); CALL.timer=setTimeout(next, Math.max(500, estMs-el)); }
   else next();
  }
  try{
   if(window.speechSynthesis && window.SpeechSynthesisUtterance){
    var u=new SpeechSynthesisUtterance(text);
    u.lang = L==="ar"?"ar-SA":L==="de"?"de-DE":"en-US";
-   u.rate=.94; u.pitch=1;
+   u.rate=.95; u.pitch=1;
    u.onend=earlyNext; u.onerror=earlyNext;
-   CIN.utt=u;
+   CALL.utt=u;
    window.speechSynthesis.speak(u);
-   CIN.timer=setTimeout(next, estMs*1.9);
+   CALL.timer=setTimeout(next, estMs*1.9);
   }else{
-   CIN.timer=setTimeout(next, estMs);
+   CALL.timer=setTimeout(next, estMs);
   }
- }catch(e){ CIN.timer=setTimeout(next, estMs); }
+ }catch(e){ CALL.timer=setTimeout(next, estMs); }
 }
-function togglePlay(){
- if(!CIN.on) return;
- if(CIN.paused){ CIN.paused=false; $("playBtn").textContent=UI[L].pause; startPara(CIN.idx); }
- else{ CIN.paused=true; stopVoice(); $("playBtn").textContent=UI[L].play; $("barIn").style.width=$("barIn").style.width; }
+function toggleMute(){
+ if(!CALL.on) return;
+ if(CALL.muted){
+  CALL.muted=false; $("cMuteTx").textContent=UI[L].mute; $("cMute").classList.remove("off");
+  startSent(CALL.idx);
+ }else{
+  CALL.muted=true; $("cMuteTx").textContent=UI[L].unmute; $("cMute").classList.add("off");
+  stopVoice();
+ }
 }
 
 /* ================= FLOW ================= */
@@ -522,14 +570,13 @@ window.addEventListener("DOMContentLoaded",function(){
  $("gGo").addEventListener("click",function(){ $("gate").style.display="none"; $("formWrap").classList.remove("hide"); $("fName").focus(); window.scrollTo({top:0}); });
  $("fName").addEventListener("keydown",function(e){ if(e.key==="Enter") startApp(); });
  $("watchBtn").addEventListener("click",function(){
-  if(TAB==="tarot" && TARREAD){ openCin(TARREAD.paras, UI[L].cinTitle); return; }
+  if(TAB==="tarot" && TARREAD){ openCall(TARREAD.paras); return; }
   var sc=TAB==="today"?"today":TAB==="week"?"week":"month";
-  openCin(READ[sc], UI[L].cinTitle);
+  openCall(READ[sc]);
  });
- $("playBtn").addEventListener("click",togglePlay);
- $("phtClose").addEventListener("click",closeCin);
- $("cin").addEventListener("click",function(e){ if(e.target===this) closeCin(); });
- document.addEventListener("keydown",function(e){ if(e.key==="Escape" && CIN.on) closeCin(); });
+ $("cMute").addEventListener("click",toggleMute);
+ $("cEnd").addEventListener("click",endCall);
+ document.addEventListener("keydown",function(e){ if(e.key==="Escape" && CALL.on) endCall(); });
 });
 
 </script>
