@@ -108,12 +108,18 @@ input:focus,select:focus{border-color:var(--gold)}
 .call.on{display:block}
 .call .vid{position:absolute;inset:-3%}
 .call .vid img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity 1.1s ease;display:block}
-.call .vid img.a{opacity:1;object-position:50% 24%;animation:cba 22s ease-in-out infinite alternate}
-.call .vid img.b{opacity:0;object-position:50% 20%;animation:cbb 26s ease-in-out infinite alternate}
+.call .vid img.a{opacity:1;object-position:50% 24%;animation:cba 18s ease-in-out infinite alternate}
+.call .vid img.b{opacity:0;object-position:50% 20%;animation:cbb 23s ease-in-out infinite alternate}
 .call .vid.cut img.a{opacity:0}
 .call .vid.cut img.b{opacity:1}
-@keyframes cba{from{transform:scale(1.02) translate3d(0,0,0)}to{transform:scale(1.1) translate3d(-1.2%,-1%,0)}}
-@keyframes cbb{from{transform:scale(1.12) translate3d(1%,0,0)}to{transform:scale(1.03) translate3d(-.5%,1%,0)}}
+@keyframes cba{0%{transform:scale(1.03) translate3d(0,0,0) rotate(-.2deg)}
+ 30%{transform:scale(1.055) translate3d(.7%,-.6%,0) rotate(0deg)}
+ 65%{transform:scale(1.085) translate3d(-.6%,.5%,0) rotate(.25deg)}
+ 100%{transform:scale(1.05) translate3d(.35%,-.35%,0) rotate(-.15deg)}}
+@keyframes cbb{0%{transform:scale(1.13) translate3d(1%,0,0) rotate(.2deg)}
+ 35%{transform:scale(1.07) translate3d(-.6%,.6%,0) rotate(-.2deg)}
+ 70%{transform:scale(1.1) translate3d(.6%,-.7%,0) rotate(.1deg)}
+ 100%{transform:scale(1.04) translate3d(-.4%,.4%,0) rotate(0deg)}}
 .call .vig{position:absolute;inset:0;pointer-events:none;background:
   radial-gradient(ellipse at 50% 40%,transparent 38%,rgba(4,7,15,.5) 100%),
   linear-gradient(180deg,rgba(4,7,15,.6) 0%,transparent 20%,transparent 56%,rgba(4,7,15,.82) 100%)}
@@ -129,9 +135,12 @@ input:focus,select:focus{border-color:var(--gold)}
 .rav img{width:100%;height:100%;object-fit:cover;object-position:50% 22%}
 @keyframes cpulse{0%,100%{box-shadow:0 0 0 0 rgba(217,185,106,.35)}50%{box-shadow:0 0 0 16px rgba(217,185,106,0)}}
 .rtx{color:var(--gold2);font-size:15px;letter-spacing:.5px}
-.subs{position:absolute;inset-inline:16px;bottom:118px;text-align:center;pointer-events:none}
-.subs p{display:inline-block;margin:0;background:rgba(4,7,15,.6);backdrop-filter:blur(3px);border-radius:14px;padding:10px 16px;
-  font-size:clamp(17px,4.6vw,21px);line-height:1.85;color:#f7f1e2;text-shadow:0 2px 10px rgba(0,0,0,.6)}
+.eq{position:absolute;inset-inline:0;bottom:116px;display:flex;justify-content:center;align-items:flex-end;gap:5px;height:36px;opacity:.9}
+.eq i{width:5px;border-radius:3px;background:linear-gradient(180deg,#f6e6bf,#d9b96a);animation:eqb 1.05s ease-in-out infinite}
+.eq i:nth-child(1){animation-delay:.05s}.eq i:nth-child(2){animation-delay:.3s}.eq i:nth-child(3){animation-delay:.55s}
+.eq i:nth-child(4){animation-delay:.2s}.eq i:nth-child(5){animation-delay:.42s}
+.eq.pause i{animation-play-state:paused;opacity:.45}
+@keyframes eqb{0%,100%{height:7px}50%{height:32px}}
 .cbar{position:absolute;inset-inline:0;bottom:0;padding:16px 0 26px;display:flex;justify-content:center;gap:16px;background:linear-gradient(0deg,rgba(4,7,15,.9),transparent)}
 .rnd{width:62px;height:62px;border-radius:50%;border:1px solid var(--line);background:rgba(20,28,48,.85);color:var(--gold2);
   font-size:11.5px;font-family:Arial,sans-serif;backdrop-filter:blur(6px)}
@@ -225,7 +234,7 @@ input:focus,select:focus{border-color:var(--gold)}
     <div class="rav"><img src="assets/face.jpg" alt="ELIAS SPIRIT"></div>
     <div class="rtx" id="cRingTx">عم يتصل...</div>
   </div>
-  <div class="subs" id="subs"></div>
+  <div class="eq" id="eq"><i></i><i></i><i></i><i></i><i></i></div>
   <div class="cbar">
     <button class="rnd" id="cMute"><span id="cMuteTx">الصوت</span></button>
     <button class="rnd end" id="cEnd"><span id="cEndTx">إنهاء</span></button>
@@ -318,19 +327,39 @@ function weekKey(){var d=new Date();var on=new Date(d.getFullYear(),0,1);var w=M
 function monthKey(){var d=new Date();return d.getFullYear()+"-"+(d.getMonth()+1);}
 
 /* ================= READING ================= */
+function take(arr,R,k){
+ var idx=[],out=[],i,n;
+ if(k>arr.length) k=arr.length;
+ while(idx.length<k){ n=Math.floor(R()*arr.length); if(idx.indexOf(n)<0) idx.push(n); }
+ idx.sort(function(a,b){return a-b;});
+ for(i=0;i<k;i++) out.push(arr[idx[i]]);
+ return out;
+}
+function block(out,arr,R,k,map){
+ var a=take(arr,R,k),i;
+ for(i=0;i<a.length;i++) out.push(capUp(fmt(a[i],map)));
+}
 function buildReading(scope){
  var c=CONTENT[L], dw=UI[L].dayWords;
  var t= scope==="today"?dw.d : scope==="week"?dw.w : dw.m;
  var salt="scope:"+scope+"|"+(scope==="today"?todayKey():scope==="week"?weekKey():monthKey());
  var R=rngOf(h32(P.name+"|"+P.key+"|"+salt));
  var map={name:P.name,t:t,sign:c.signs[P.sign]};
- var paras=[pick(c.open,R), c.signline[P.sign], pick(c.tone,R), pick(c.love,R), pick(c.work,R)];
- if(scope!=="today") paras.push(pick(c.money,R));
- if(scope!=="week") paras.push(c.elem[P.elem]);
- if(scope==="month") paras.push(pick(c.health,R));
- paras.push(pick(c.days,R), pick(c.watch,R), pick(c.close,R));
- var out=[],i;
- for(i=0;i<paras.length;i++) out.push(capUp(fmt(paras[i],map)));
+ var out=[], w = scope==="month" ? 3 : 2;
+ block(out,c.open,R,w,map);
+ out.push(c.signline[P.sign]);
+ if(scope!=="week") out.push(c.elem[P.elem]);
+ block(out,c.tone,R,w,map);
+ block(out,c.love,R,w,map);
+ block(out,c.work,R,w,map);
+ if(scope==="today") block(out,c.money,R,1,map); else block(out,c.money,R,2,map);
+ if(scope==="week") block(out,c.health,R,1,map);
+ if(scope==="month") block(out,c.health,R,2,map);
+ block(out,c.days,R,scope==="today"?2:3,map);
+ block(out,c.watch,R,2,map);
+ block(out,c.close,R,2,map);
+ var i;
+ for(i=0;i<out.length;i++) out[i]=capUp(out[i]);
  return out;
 }
 function readingHTML(paras){
@@ -352,8 +381,14 @@ function tarotReading(ci){
  var c=CONTENT[L], dw=UI[L].dayWords;
  var R=rngOf(h32(P.name+"|"+P.key+"|tarpick:"+ci+"|"+todayKey()));
  var card=c.cards[ci], map={name:P.name,t:dw.d,sign:c.signs[P.sign]};
- var paras=[pick(c.tarotIntro,R), card.l[0], card.l[1], pick(c.love,R), pick(c.work,R), pick(c.days,R), pick(c.tarotClose,R)];
- var out=[],i; for(i=0;i<paras.length;i++) out.push(capUp(fmt(paras[i],map)));
+ var out=[];
+ block(out,c.tarotIntro,R,2,map);
+ out.push(card.l[0]); out.push(card.l[1]);
+ block(out,c.love,R,2,map);
+ block(out,c.work,R,2,map);
+ block(out,c.days,R,2,map);
+ block(out,c.tarotClose,R,2,map);
+ var i; for(i=0;i<out.length;i++) out[i]=capUp(fmt(out[i],map));
  return {name:card.n, paras:out};
 }
 
@@ -468,7 +503,7 @@ function openCall(paras){
  $("cMute").classList.remove("off");
  $("cTimer").textContent="00:00";
  $("cProgIn").style.width="0%";
- $("subs").innerHTML="";
+ $("eq").classList.remove("pause");
  CALL.cutTimer=setInterval(function(){
   if(!CALL.on) return;
   CALL.cut=1-CALL.cut;
@@ -503,12 +538,12 @@ function startSent(i){
  stopVoice();
  if(i>=CALL.list.length){
   $("cProgIn").style.width="100%";
-  $("subs").innerHTML="<p>"+esc(UI[L].callEnd)+"</p>";
+  $("eq").classList.add("pause");
   return;
  }
  CALL.idx=i;
  var text=CALL.list[i];
- $("subs").innerHTML="<p>"+esc(text)+"</p>";
+ $("eq").classList.remove("pause");
  $("cProgIn").style.width=Math.round(((i+1)/CALL.list.length)*100)+"%";
  var words=text.split(/\s+/).length;
  var estMs=Math.max(2100, words*430);
@@ -538,9 +573,11 @@ function toggleMute(){
  if(!CALL.on) return;
  if(CALL.muted){
   CALL.muted=false; $("cMuteTx").textContent=UI[L].mute; $("cMute").classList.remove("off");
+  $("eq").classList.remove("pause");
   startSent(CALL.idx);
  }else{
   CALL.muted=true; $("cMuteTx").textContent=UI[L].unmute; $("cMute").classList.add("off");
+  $("eq").classList.add("pause");
   stopVoice();
  }
 }
