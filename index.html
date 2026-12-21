@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#070c18">
+<title>ELIAS SPIRIT | قراءة الأبراج والتاروت</title>
+<meta name="description" content="قراءة شخصية بالأبراج والتاروت مع إلياس سبيريت بثلاث لغات، يومية وأسبوعية وشهرية، مجانية بالكامل.">
+<style>
+:root{
+  --gold:#d9b96a; --gold2:#f2dda6; --bg:#070c18; --panel:#0f1626; --panel2:#151d31;
+  --text:#e2dbcc; --muted:#a49c8a; --line:rgba(217,185,106,.26);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  background:radial-gradient(ellipse at 50% -10%,rgba(190,145,65,.16),transparent 58%),var(--bg);
+  color:var(--text);font-family:Georgia,"Times New Roman",serif;min-height:100vh;
+  -webkit-font-smoothing:antialiased;
+}
+button{font:inherit;cursor:pointer}
+.wrap{width:min(760px,100%);margin:0 auto;padding:22px 16px 60px}
+.hide{display:none !important}
+
+/* gate */
+.gate{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:30px 16px}
+.gav{width:124px;height:124px;border-radius:50%;overflow:hidden;border:2px solid rgba(242,221,166,.8);
+  box-shadow:0 0 0 7px rgba(217,185,106,.09),0 18px 46px rgba(0,0,0,.6);margin-bottom:20px;background:#0b1020}
+.gav img{width:100%;height:100%;object-fit:cover;object-position:50% 22%;display:block}
+.logo{color:var(--gold);font-size:clamp(26px,7vw,40px);letter-spacing:6px;font-weight:bold}
+.tagline{color:var(--muted);font-family:Arial,sans-serif;letter-spacing:2px;font-size:11px;margin-top:10px}
+.gate h1{color:var(--gold2);font-size:clamp(19px,4.4vw,27px);font-weight:normal;margin:24px 0 10px;line-height:1.5}
+.gate p{color:var(--muted);font-family:Arial,sans-serif;font-size:14px;line-height:1.9;max-width:520px;margin:0 0 24px}
+.langs{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.langs button{border:1px solid var(--line);background:var(--panel);color:var(--gold);padding:12px 24px;border-radius:30px;font-size:15px}
+.langs button.on{background:var(--gold);color:#0b1020;border-color:var(--gold)}
+.note{color:var(--muted);font-family:Arial,sans-serif;font-size:11.5px;line-height:1.8;margin-top:20px;max-width:440px}
+
+/* form */
+.card{background:linear-gradient(180deg,rgba(21,29,49,.92),rgba(15,22,38,.92));border:1px solid var(--line);
+  border-radius:18px;padding:20px 18px;box-shadow:0 18px 40px rgba(0,0,0,.35)}
+.form{max-width:440px;margin:0 auto}
+.form h2{color:var(--gold2);font-weight:normal;font-size:19px;margin:0 0 16px;text-align:center}
+.fld{margin-bottom:12px}
+.fld label{display:block;color:var(--muted);font-family:Arial,sans-serif;font-size:11.5px;letter-spacing:.5px;margin-bottom:6px}
+input,select{width:100%;background:var(--panel2);border:1px solid var(--line);border-radius:12px;color:var(--text);
+  padding:13px 14px;font-size:16px;font-family:inherit;outline:none}
+input:focus,select:focus{border-color:var(--gold)}
+.row3{display:grid;grid-template-columns:1fr 1.3fr 1fr;gap:8px}
+.cta{width:100%;margin-top:8px;background:var(--gold);color:#0b1020;border:none;border-radius:14px;padding:15px;font-size:16px;font-weight:bold}
+.err{color:#e08a7a;font-family:Arial,sans-serif;font-size:12px;margin-top:8px;min-height:16px;text-align:center}
+
+/* app */
+.app{padding-top:18px}
+.phead{display:flex;align-items:center;gap:13px;margin-bottom:16px}
+.pav{width:54px;height:54px;border-radius:50%;overflow:hidden;border:2px solid rgba(242,221,166,.7);flex:0 0 54px}
+.pav img{width:100%;height:100%;object-fit:cover;object-position:50% 22%}
+.pname{color:var(--gold2);font-size:17px}
+.psub{color:var(--muted);font-family:Arial,sans-serif;font-size:11.5px;margin-top:3px}
+.phead .sp{margin-inline-start:auto;display:flex;gap:6px}
+.phead .langs{flex-wrap:nowrap;gap:6px;justify-content:flex-end}
+.phead .sp button{background:var(--panel);border:1px solid var(--line);color:var(--gold);border-radius:20px;padding:7px 11px;font-size:11px}
+.phead .sp button.on{background:var(--gold);color:#0b1020}
+
+.tabs{display:flex;gap:7px;overflow-x:auto;padding-bottom:8px;margin-bottom:6px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{white-space:nowrap;background:var(--panel);border:1px solid var(--line);color:var(--muted);
+  border-radius:22px;padding:10px 15px;font-size:13.5px}
+.tabs button.on{background:linear-gradient(180deg,#e6cd8e,#d9b96a);color:#0b1020;border-color:var(--gold);font-weight:bold}
+
+.hero{position:relative;border-radius:18px;overflow:hidden;border:1px solid var(--line);margin-bottom:16px;background:#0b1020}
+.hero img{width:100%;height:244px;object-fit:cover;object-position:50% 26%;display:block;filter:saturate(.92) contrast(1.03)}
+.hero .ov{position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,12,24,.05) 20%,rgba(7,12,24,.92) 100%)}
+.hero .tx{position:relative;padding:12px 15px 14px;background:linear-gradient(180deg,rgba(9,14,27,.55),rgba(9,14,27,.96))}
+.hero .tx b{display:block;color:var(--gold2);font-size:16px;font-weight:normal;letter-spacing:1px}
+.hero .tx span{display:block;color:var(--muted);font-family:Arial,sans-serif;font-size:11.5px;margin-top:4px}
+.watch{position:absolute;top:12px;inset-inline-end:12px;background:rgba(11,16,32,.82);border:1px solid var(--gold);
+  color:var(--gold2);border-radius:24px;padding:9px 14px;font-size:12.5px;display:flex;align-items:center;gap:7px;backdrop-filter:blur(4px)}
+.watch i{width:0;height:0;border-inline-start:9px solid var(--gold);border-top:6px solid transparent;border-bottom:6px solid transparent;display:block}
+
+.rTitle{display:flex;align-items:center;gap:10px;margin:20px 0 10px}
+.rTitle b{color:var(--gold);font-size:13px;letter-spacing:2px;font-weight:normal;font-family:Arial,sans-serif;text-transform:uppercase}
+.rTitle span{flex:1;height:1px;background:linear-gradient(90deg,var(--line),transparent)}
+.read p{font-size:16.5px;line-height:2.05;margin:0 0 15px;color:#e6dfd0}
+[dir="rtl"] .read p{line-height:2.15}
+.read p.lead{color:var(--gold2);font-size:17.5px}
+.signBadge{display:inline-flex;align-items:center;gap:8px;background:rgba(217,185,106,.1);border:1px solid var(--line);
+  color:var(--gold2);border-radius:20px;padding:7px 14px;font-family:Arial,sans-serif;font-size:12.5px;margin-bottom:14px}
+.sep{height:1px;background:linear-gradient(90deg,transparent,var(--line),transparent);margin:22px 0}
+
+/* tarot */
+.ttxt{color:var(--muted);font-family:Arial,sans-serif;font-size:13px;line-height:1.9;margin:0 0 16px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:6px 0 18px}
+.tc{position:relative;aspect-ratio:2/3.3;border-radius:12px;border:1px solid var(--line);background:
+  repeating-linear-gradient(45deg,rgba(217,185,106,.12) 0 6px,rgba(15,22,38,.9) 6px 12px);cursor:pointer;
+  display:grid;place-items:center;overflow:hidden;transition:transform .18s}
+.tc:hover{transform:translateY(-3px)}
+.tc .cn{position:absolute;inset:0;display:grid;place-items:center;color:var(--gold);font-size:26px;opacity:.75}
+.tc.done{cursor:default;background:linear-gradient(180deg,#1a2338,#0d1425)}
+.tc.done .cn{opacity:1;font-size:13px;font-family:Arial,sans-serif;text-align:center;padding:8px;line-height:1.5;color:var(--gold2)}
+.tc.done::after{content:"";position:absolute;inset:5px;border:1px solid rgba(242,221,166,.45);border-radius:8px}
+.tc.dim{opacity:.35}
+.tc .flip{position:absolute;inset:0;background:linear-gradient(180deg,#e6cd8e,#b98f3e);opacity:0;animation:fl .5s ease-out forwards}
+@keyframes fl{0%{opacity:0;transform:translateY(0) scale(1)}40%{opacity:.9}100%{opacity:0;transform:translateY(-14px) scale(1.04)}}
+
+/* cinema */
+.cin{position:fixed;inset:0;z-index:60;background:#04070f;display:none;overflow:hidden}
+.cin.on{display:block}
+.cin .bgi{position:absolute;inset:-6%;background:url(assets/portrait.jpg) center 18%/cover no-repeat;
+  animation:kbr 26s ease-in-out infinite alternate;filter:saturate(.95) contrast(1.04)}
+@keyframes kbr{from{transform:scale(1.02) translateY(0)}to{transform:scale(1.13) translateY(-1.6%)}}
+.cin .veil{position:absolute;inset:0;background:
+  radial-gradient(ellipse at 50% 22%,rgba(217,185,106,.16),transparent 55%),
+  linear-gradient(180deg,rgba(4,7,15,.35) 0%,rgba(4,7,15,.55) 42%,rgba(4,7,15,.94) 78%,#04070f 100%)}
+.sweep{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.sweep::before{content:"";position:absolute;top:-30%;bottom:-30%;width:32%;left:-40%;
+  background:linear-gradient(90deg,transparent,rgba(242,221,166,.16),transparent);transform:skewX(-12deg);
+  animation:sw 7s ease-in-out infinite}
+@keyframes sw{0%{left:-40%}55%{left:110%}100%{left:110%}}
+.cin .cap{position:absolute;inset-inline:20px;bottom:118px;max-height:46vh;overflow-y:auto;text-align:center;
+  -webkit-mask-image:linear-gradient(180deg,transparent 0,#000 7%,#000 88%,transparent 100%);
+  mask-image:linear-gradient(180deg,transparent 0,#000 7%,#000 88%,transparent 100%)}
+.cin .cap p{font-size:clamp(17px,4.5vw,22px);line-height:2;margin:0 0 14px;color:rgba(226,219,204,.34);transition:color .3s}
+.cin .cap p.on{color:#f6efdf}
+.cin .cap p.done{color:rgba(226,219,204,.55)}
+.cin .bar{position:absolute;inset-inline:16px;bottom:92px;height:3px;background:rgba(242,221,166,.15);border-radius:3px;overflow:hidden}
+.cin .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#d9b96a,#f2dda6)}
+.cin .ctl{position:absolute;inset-inline:16px;bottom:28px;display:flex;align-items:center;gap:12px}
+.cin .ctl button{border:1px solid var(--line);background:rgba(11,16,32,.7);color:var(--gold2);border-radius:50%;
+  width:46px;height:46px;display:grid;place-items:center;font-size:15px;backdrop-filter:blur(4px)}
+.cin .ctl .ttl{color:var(--gold);font-family:Arial,sans-serif;font-size:12px;letter-spacing:1px;flex:1}
+.cin .topx{position:absolute;top:18px;inset-inline-end:16px;z-index:3}
+.cin .topx button{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:rgba(11,16,32,.75);color:var(--gold2);font-size:20px}
+
+.foot{text-align:center;color:var(--muted);font-family:Arial,sans-serif;font-size:11px;line-height:1.9;margin-top:30px}
+.foot a{color:var(--gold);text-decoration:none}
+@media(max-width:430px){
+  .read p{font-size:15.5px}
+  .hero img{height:180px}
+  .cards{gap:7px}
+  .tc .cn{font-size:22px}
+}
+
+</style>
+</head>
+<body>
+<div class="gate" id="gate">
+  <div class="gav"><img src="assets/face.jpg" alt="ELIAS SPIRIT"></div>
+  <div class="logo">ELIAS SPIRIT</div>
+  <div class="tagline" id="tagline">قراءة الأبراج والتاروت · ELIAS SPIRIT</div>
+  <h1 id="gTitle">اسمك وتاريخ ميلادك، وإلياس بيقرأ لك</h1>
+  <p id="gText">قراءة شخصية مبنية على تاريخ ميلادك إنت، يومية وأسبوعية وشهرية، وسحب ورقة تاروت مع شرح كامل.</p>
+  <div class="langs" id="gLangs">
+    <button data-l="ar">العربية</button>
+    <button data-l="en">English</button>
+    <button data-l="de">Deutsch</button>
+  </div>
+  <div class="note" id="gNote">كل شي مجاني بالكامل وما في أي دفع. القراءة بتتغير كل يوم، وبتختلف من زائر لزائر.</div>
+  <button class="cta" id="gGo" style="max-width:280px;margin:22px auto 0">بلش القراءة</button>
+</div>
+
+<div class="wrap hide" id="formWrap">
+  <div class="card form">
+    <h2 id="fTitle">اكتب اسمك أو اسم مستعار وتاريخ ميلادك</h2>
+    <div class="fld">
+      <label id="lName">الاسم أو الاسم المستعار</label>
+      <input id="fName" type="text" autocomplete="off" spellcheck="false">
+    </div>
+    <div class="fld">
+      <label id="lDob">تاريخ الميلاد: اليوم، الشهر، السنة</label>
+      <div class="row3">
+        <input id="fDay" type="number" min="1" max="31" inputmode="numeric" placeholder="DD">
+        <select id="fMon"></select>
+        <input id="fYear" type="number" min="1930" max="2012" inputmode="numeric" placeholder="YYYY">
+      </div>
+    </div>
+    <button class="cta" id="fGo">افتح قراءتي</button>
+    <div class="err" id="fErr"></div>
+  </div>
+  <div class="note" id="fNote" style="text-align:center;margin:16px auto 0"></div>
+</div>
+
+<div class="wrap app hide" id="app">
+  <div class="phead">
+    <div class="pav"><img src="assets/face.jpg" alt="ELIAS SPIRIT"></div>
+    <div>
+      <div class="pname" id="pName"></div>
+      <div class="psub" id="pSub"></div>
+    </div>
+    <div class="sp"><div class="langs" id="langs2">
+      <button data-l="ar">عربي</button><button data-l="en">EN</button><button data-l="de">DE</button>
+    </div></div>
+  </div>
+
+  <div class="hero">
+    <img src="assets/portrait.jpg" alt="ELIAS SPIRIT">
+    <div class="ov"></div>
+    <button class="watch" id="watchBtn"><i></i><span id="watchTx">شاهد واسمع</span></button>
+    <div class="tx"><b>ELIAS SPIRIT</b><span id="heroSub">إلياس عم يقرأ لك شخصياً</span></div>
+  </div>
+
+  <div class="tabs" id="tabs"></div>
+  <div id="panel"></div>
+  <div class="foot" id="foot">كل القراءات مجانية بالكامل. توقعات شخصية من إلياس سبيريت.</div>
+</div>
+
+<div class="cin" id="cin">
+  <div class="bgi"></div>
+  <div class="veil"></div>
+  <div class="sweep"></div>
+  <div class="topx"><button id="phtClose" aria-label="Close">✕</button></div>
+  <div class="cap" id="capTxt"></div>
+  <div class="bar"><i id="barIn"></i></div>
+  <div class="ctl">
+    <button id="playBtn">إيقاف</button>
+    <div class="ttl" id="cinTitle">إلياس عم يقرأ لك</div>
+  </div>
+</div>
+
+<script>
+var CONTENT={"ar": {"signs": ["الحمل", "الثور", "الجوزاء", "السرطان", "الأسد", "العذراء", "الميزان", "العقرب", "القوس", "الجدي", "الدلو", "الحوت"], "open": ["{name}، خليني احكي معك بهدوء، بلا زحمة كلام، عن اللي جاي وعن اللي إنت فيه هلق.", "من أول لحظة بحس إنك شخص بيسأل لأنو بده يفهم، مو لأنو بده يسمع كلام حلو. خلينا نكون صادقين من البداية يا {name}.", "{name}، أنا رح احكيلك شو شايف، وإنت خد اللي بيفيدك واترك اللي ما بيناسبك، هيك بتكون القراءة صادقة.", "في ناس بتفتح الكتاب وبتقفله، وإنت فتحت وسألت. هالشي لحاله بيقول عنك كتير يا {name}.", "خلينا نبلش من نقطة صغيرة: إنت هلق بمكان بين شي خلص وشي لسا ما بلش، والقراءة رح تحكي عن هالمسافة.", "{name}، كل شي رح احكيه إلك مبني على تاريخك إنت، مو على كلام عام بينحكى لكل الناس."], "signline": ["إنت من برج بيبلش قبل ما يفكر كتير، وهاد سلاح حقيقي بس بده حكمة لما يكون القرار كبير.", "إنت من الناس اللي بيبنوا على مهل، وكل شي بتعمله بيصير ثابت، حتى لو العالم حواليك عم يتغير.", "عقلك بيشتغل أسرع من أي حدا بالغرفة، وإنت بتفهم الناس قبل ما يكمّلوا جملتهم.", "قلبك بيحس الجو قبل ما ينحكى، وهاد نعمة بس بيتعبك لما تحمل همّ غيرك.", "فيك طاقة بتضوي الغرفة، وإنت لما تثق بحالك ما حدا بيوقفك.", "إنت بتشوف التفصيل اللي غيرك بيمرق عليه، وهاد بيخليك دقيق بس بياخد من راحتك.", "إنت بتوزن كل شي، وهاد بيخليك عادل بس بيأخر قراراتك كتير.", "إنت بتحس بالناس من نظرة، وما بتحكي كل شي، وهاد بيخليك قوي ووحيد بنفس الوقت.", "إنت بتحب الأفق الواسع، والروتين بيقتلك أكتر من أي تعب.", "إنت من الناس اللي بيحملوا مسؤولية أكبر من عمرهم، وبيوصلوا بس بيتعبوا بالطريق.", "إنت بتفكر بطريقة مختلفة، وهاد بيخلي الناس تحتار فيك قبل ما تفهمك.", "إنت حساس أكتر من اللي بتظهره، وبتسامح بسرعة بس بتتذكر كل شي."], "elem": ["طبعك نار: بيبلش بحماس، وبيحتاج شي يبرد فيه لما يصير الوقت متأخر.", "طبعك تراب: بتكبر على مهل، وبتوصل لأنك ما بتمل من التكرار.", "طبعك هوا: بتفكر وبتتكلم وبتنقل الأفكار، وبتحتاج حدا يسمعك بجد.", "طبعك ماء: بتحس بكل شي، وهاد بيخليك تفهم الناس أكتر من غيرك."], "tone": ["رقمك الأول بيحكي عن واحد بيحب يبلش لحاله، وبيتعب لما يضطر ينتظر حدا.", "رقمك بيحكي عن شخص بيمشي بالتوازي مع الناس، وبيعرف يوصل بلا صوت عالي.", "رقمك بيحكي عن واحد عنده كلام كتير حلو، بس بده يخلص اللي بلشه.", "رقمك بيحكي عن شخص بيحب النظام، وبيزعل لما الأشياء تمشي بلا ترتيب.", "رقمك بيحكي عن واحد بده حرية، وبيتعب من الروتين أسرع من غيره.", "رقمك بيحكي عن قلب بيحمي الناس، وبيحتاج حدا يحمي ظهره كمان.", "رقمك بيحكي عن واحد بيفكر كتير، وهاد بيخليه يفهم أكتر مما بيحكي.", "رقمك بيحكي عن شخص بيحمل مسؤولية، وبيوصل بس بيتعب بالطريق.", "رقمك بيحكي عن واحد بيعطي بلا عد، وبيحتاج حدا يعطيه كمان."], "love": ["{t}، الحب عندك مو كلام، هو إنك تكون موجود. وإنت هالفترة عم تفكر أكتر مما عم تحكي.", "بالعلاقات، {t} في فرصة إنك تصافي شي قديم، بس بدها منك خطوة وحدة صغيرة ما تنطرها من التاني.", "{t} القلب بيحب بصدق، بس في شي صغير عم يعكر: إنت بدك تأكيد، وهو بده مساحة.", "{t} إذا في حدا ببالك، الحكي المباشر بينفع أكتر من التلميح، وهاد اللي رح تكتشفه قريب.", "بالعاطفة، {t} إنت بمرحلة إنك تعرف شو بدك بالضبط، وأول ما تعرفها رح ترتاح.", "{t} في شخص حواليك بيلاحظك أكتر مما إنت متوقع، بس ما رح يبلش هو."], "work": ["بالشغل، {t} في شي بيرجع يتفتح من جديد، وإنت جاهز له أكتر مما إنت مفكر.", "{t} التعب اللي بتحسه مو دليل فشل، هو دليل إنك عم تحاول بشي بيهمك.", "بالشغل، {t} حدا رح يطلب منك رأيك، وخدها بجد، لأنو هالرأي رح يغير شي.", "{t} قرار صغير بالشغل رح يوفر عليك شهر تعب، بس بده منك تجرؤ.", "{t} إذا في شي مأجل، هاد الوقت مناسب تخلصه، لأن الفرصة بتفتح مرة وحدة.", "{t} بالشغل، الحدود اللي ما حطيتها من زمان، هلق وقتها."], "money": ["بالمصاري، {t} الحكاية مو بالرقم، هي بالترتيب: صرف صغير منظم أحسن من وعد كبير.", "{t} في مبلغ صغير رح يرجع إلك أو رح يوصلك، بس لا تعتمد عليه قبل ما يوصل.", "{t} قرار مالي بده تفكير يومين مو أكتر، وبعده نفّذ بلا رجعة.", "{t} لا تقرض ولا تستقرض بحجة إنه فرصة، الفرصة الحقيقية ما بتستعجل."], "health": ["بالصحة، {t} جسمك عم يحكي معك بهدوء: نوم متأخر، أو أكل بلا وقت. سمعه قبل ما يرفع صوته.", "{t} ريّح راسك عشر دقايق بلا تلفون، هالشي بيرجعلك طاقة أكتر من قهوة.", "{t} إذا في وجع صغير بتتجاهله من فترة، هاد وقته تعطيه انتباه.", "{t} طاقتك أحسن بالصباح، فحطّ الشغلة اللي بتخاف منها أول النهار.", "{t} المشي نص ساعة رح يغير مزاجك أكتر من أي كلام حد بيقوله."], "days": ["{t} في يوم رح يبلش تقيل وبيخلص خفيف، لا تحكم على اليوم من أول ساعة.", "{t} خبر رح يوصلك من شخص بعيد، وهو خبر صغير بس بيرتب أمور كبيرة.", "{t} في لقاء أو حكي رح يعيد شيء من الماضي، وإنت هالمرة رح تتكلم بغير طريقة.", "{t} تأخير رح يصير، وهو بمصلحتك، لأنه رح يمنعك من قرار مستعجل.", "{t} شخص رح يطلب منك مساعدة، ساعد بس بحدود، والحدود هي اللي بتحمي العلاقة.", "{t} في فرصة صغيرة بتمرق بسرعة، إذا حسيت فيها لا تتركها لباكر."], "watch": ["خد بالك {t} من كلمة بتقولها بسرعة، لأنها رح تنفهم غلط.", "{t} لا توعد بشي ما إنت متأكد إنك تقدر تعمله، الوعد اللي بينكسر بيكسر ثقة كبيرة.", "{t} تجنّب قرار رح تتخذه وإنت زعلان، الزعل بيكبر كل شي.", "{t} في حدا رح يحكي عنك شي، ما توضّح كتير، الوضوح الزايد بيلخبط.", "{t} لا تصرف على شي بس لأنه معروض، الفرصة الحقيقية بتنطر."], "close": ["{name}، القراءة مو حكم، هي ضوء. إنت اللي بتقرر وين تمشي.", "بهالوقت بالضبط يا {name}، كل اللي إلك هو إنك تكون صادق مع حالك، والباقي بيرتب.", "{name}، إذا في شي واحد تاخده من هالحكي: لا تستعجل، بس لا تنسى إنك تستاهل.", "{name}، الأيام الجاية فيها خير أكتر مما بتتوقع، بس بدها منك صبر أسبوع.", "{name}، إنت أقوى من آخر شي تعبت منه، وهاد مو كلام حلو، هاد اللي بيّن من تاريخك.", "خلص الحكي يا {name}، وإنت رح تشوف بعينك إنه كان أدق مما توقعت."], "tarotIntro": ["{name}، خلينا نشوف الورقة اللي اخترتها، وما تخاف، كل ورقة بتحكي شي إنت أصلاً حاسس فيه.", "الورقة ما بتقول حكم، بتقول اتجاه. وإنت اخترتها بلا ما تعرف شو فيها يا {name}.", "{name}، هالورقة رح تحكي عن شي عم يصير معك هالفترة، وإنت رح تعرف حالك فيها من أول سطر.", "خد نفس يا {name}، الورقة مكشوفة، والحكي هلق بينك وبيني."], "cards": [{"n": "الشمس", "l": ["ورقة الشمس بتقول إنه في شي رح يبان على الحقيقة، وهاد بيريحك.", "اللي كان مخبى رح يطلع، وإنت رح ترتاح لما تشوفه واضح."]}, {"n": "القمر", "l": ["ورقة القمر بتحكي عن شي مو واضح بعد، وإنت عم تحس فيه أكتر مما بتعرف.", "لا تقرر هالأيام قرار كبير، انتظر لما ينجلى."]}, {"n": "النجمة", "l": ["ورقة النجمة فيها أمل حقيقي، مو وهم.", "شي إنت بطلت تصدقه رح يرجع يبان، بهدوء."]}, {"n": "العجلة", "l": ["ورقة العجلة بتقول إنه في تغيير جاي بسرعة، وإنت جزء منه.", "اللي رح يتغير ما بيرجع متل قبل، وهاد منيح."]}, {"n": "العدل", "l": ["ورقة العدل بتحكي عن موازنة لازم تصير، وإنت اللي لازم تعملها.", "في شي لازم ينحسم بصدق، مو بمجاملة."]}, {"n": "القوة", "l": ["ورقة القوة بتقول إنك أقوى من اللي إنت مفكر، والدليل إنك لساتك واقف.", "شي إنت خايف منه رح يصغر لما تواجهه."]}, {"n": "البرج", "l": ["ورقة البرج بتحكي عن شي رح ينكسر ليتصلح، وهاد مو عقاب.", "تغيير صعب رح يفتح مكان أحسن."]}, {"n": "الحبيبين", "l": ["ورقة الحبيبين بتحكي عن اختيار بين طريقين، والاثنين إلهم ثمن.", "الاختيار اللي بتخذه هالفترة رح يحدد سنة كاملة."]}, {"n": "الناسك", "l": ["ورقة الناسك بتقول إنك بحاجة وقت لحالك، وهاد مو هروب.", "الهدوء اللي رح تاخذه رح يرجعلك جواب."]}, {"n": "الموت", "l": ["ورقة الموت ما بتحكي عن موت، بتحكي عن نهاية شي وبداية غيره.", "شي رح يقفل بابه، وما تزعل، لأن اللي جاي أوسع."]}], "tarotClose": ["وهيك يا {name}، الورقة قالت اللي إلها، وإنت خد اللي بيفيدك.", "تذكر يا {name}: الورقة بتفتح باب، وإنت اللي بتمشي فيه.", "{name}، إذا حسيت إن الحكي لمس شي، هاد لأنو كان صحيح، مو لأنو سحر.", "خلصت القراءة يا {name}، بس الحكاية لساتها إلك."]}, "en": {"signs": ["Aries", "Taurus", "Gemini", "Cancer", "Leo", "Virgo", "Libra", "Scorpio", "Sagittarius", "Capricorn", "Aquarius", "Pisces"], "open": ["{name}, let me speak with you calmly, without noise, about what is coming and about where you stand now.", "From the first moment I feel you are someone who asks because you want to understand, not because you want sweet words. Let us be honest from the start, {name}.", "{name}, I will tell you what I see, and you take what helps you and leave what does not. That is how a reading stays honest.", "Some people open the book and close it. You opened it and asked. That alone says a lot about you, {name}.", "Let us start from a small point: you are standing between something that ended and something that has not begun, and this reading is about that distance.", "{name}, everything I tell you is built on your own date, not on words said to everyone."], "signline": ["You start before you think too much, and that is a real strength, but it needs wisdom when the decision is big.", "You build slowly, and what you build stays, even when the world around you keeps moving.", "Your mind moves faster than anyone in the room, and you understand people before they finish their sentence.", "Your heart feels the room before a word is said, and that is a gift, but it tires you when you carry other people's weight.", "There is a light in you that fills a room, and when you trust yourself nobody can stop you.", "You see the detail everyone else walks past, which makes you precise, and it also takes your rest.", "You weigh everything, which makes you fair, and it also delays your decisions too long.", "You read people in one look and you do not say everything, which makes you strong and alone at the same time.", "You love the wide horizon, and routine wears you out more than any hard work.", "You carry responsibility bigger than your age, and you arrive, but the road tires you.", "You think in a different way, and that leaves people puzzled before they understand you.", "You feel more than you show, and you forgive quickly but remember everything."], "elem": ["Your nature is fire: it starts with heat, and it needs something to cool it when the hour gets late.", "Your nature is earth: you grow slowly, and you arrive because you never tire of repeating the work.", "Your nature is air: you think, you speak, you carry ideas, and you need someone who truly listens.", "Your nature is water: you feel everything, and that makes you understand people more than most."], "tone": ["Your first number speaks of someone who likes to begin alone, and who tires when forced to wait for others.", "Your number speaks of a person who walks alongside people, and who arrives without a loud voice.", "Your number speaks of someone with beautiful words, who now needs to finish what was started.", "Your number speaks of a person who loves order, and who is upset when things move without it.", "Your number speaks of someone who needs freedom, and who tires of routine faster than others.", "Your number speaks of a heart that protects people, and that needs someone to guard its back too.", "Your number speaks of someone who thinks a lot, and that makes you understand more than you say.", "Your number speaks of a person who carries responsibility, and who arrives but is tired on the way.", "Your number speaks of someone who gives without counting, and who needs someone to give too."], "love": ["{t}, love for you is not words, it is showing up. And lately you are thinking more than you are speaking.", "In relationships, {t} there is a chance to make peace with something old, but it needs one small step from you, not from the other side.", "{t} the heart loves honestly, but something small is clouding it: you want reassurance, and they want space.", "{t} if someone is on your mind, direct words work better than hints, and you will discover that soon.", "In matters of the heart, {t} you are at the stage of knowing exactly what you want, and once you know it you will relax.", "{t} someone near you notices you more than you expect, but they will not start first."], "work": ["At work, {t} something opens again, and you are readier for it than you think.", "{t} the tiredness you feel is not proof of failure, it is proof that you are trying at something that matters.", "At work, {t} someone will ask your opinion, take it seriously, because that opinion will change something.", "{t} a small decision at work will save you a month of effort, but it needs courage from you.", "{t} if something has been postponed, this is the right time to finish it, because the chance opens once.", "{t} at work, the limits you never set before, now is their time."], "money": ["With money, {t} the story is not the number, it is the order: a small organised spend beats a big promise.", "{t} a small amount will come back to you or arrive, but do not rely on it before it lands.", "{t} a financial decision needs two days of thought, not more, and then act without looking back.", "{t} do not lend or borrow because something looks like a chance, the real chance never hurries."], "health": ["With health, {t} your body is speaking quietly: late sleep, or eating at the wrong hour. Listen before it raises its voice.", "{t} rest your head for ten minutes without a phone, that returns more energy than coffee.", "{t} if there is a small pain you have been ignoring, this is the time to give it attention.", "{t} your energy is better in the morning, so put the thing you fear first in the day.", "{t} a half hour walk will change your mood more than anything anyone says to you."], "days": ["{t} a day will start heavy and end light, do not judge the day from its first hour.", "{t} news will reach you from someone far away, small news that arranges big things.", "{t} a meeting or a conversation will bring something back from the past, and this time you will speak differently.", "{t} a delay will happen, and it is in your favour, because it will stop you from a rushed decision.", "{t} someone will ask you for help, help but with limits, and the limits are what protect the relationship.", "{t} a small chance will pass quickly, if you feel it do not leave it for tomorrow."], "watch": ["Be careful {t} with a word said too fast, because it will be understood wrongly.", "{t} do not promise what you are not sure you can do, a broken promise breaks big trust.", "{t} avoid any decision taken while upset, anger makes everything bigger.", "{t} someone will talk about you, do not over explain, too much clarity confuses.", "{t} do not spend on something just because it is offered, the real chance waits."], "close": ["{name}, a reading is not a verdict, it is light. You decide where to walk.", "At this exact time, {name}, all you owe is honesty with yourself, the rest sorts itself.", "{name}, if you take one thing from all this: do not rush, and do not forget that you deserve.", "{name}, the coming days hold more good than you expect, but they ask a week of patience.", "{name}, you are stronger than the last thing that tired you, and that is not flattery, your date shows it.", "The words are done, {name}, and you will see with your own eyes that they were more accurate than you expected."], "tarotIntro": ["{name}, let us look at the card you chose, and do not worry, every card speaks of something you already feel.", "A card does not give a verdict, it gives a direction. And you chose it without knowing what is in it, {name}.", "{name}, this card speaks of something happening with you now, and you will recognise yourself from the first line.", "Take a breath, {name}, the card is open, and the words are between you and me now."], "cards": [{"n": "The Sun", "l": ["The Sun says something will come into the light, and that will relieve you.", "What was hidden will surface, and you will rest once you see it clearly."]}, {"n": "The Moon", "l": ["The Moon speaks of something not clear yet, and you feel it more than you know it.", "Do not make a big decision these days, wait until it clears."]}, {"n": "The Star", "l": ["The Star holds real hope, not illusion.", "Something you stopped believing in will appear again, quietly."]}, {"n": "The Wheel", "l": ["The Wheel says change is coming fast, and you are part of it.", "What changes will not return as it was, and that is good."]}, {"n": "Justice", "l": ["Justice speaks of a balance that must be made, and you are the one to make it.", "Something must be settled honestly, not with politeness."]}, {"n": "Strength", "l": ["Strength says you are stronger than you think, and the proof is that you are still standing.", "What you fear will shrink when you face it."]}, {"n": "The Tower", "l": ["The Tower speaks of something breaking so it can be repaired, and that is not punishment.", "A hard change will open a better place."]}, {"n": "The Lovers", "l": ["The Lovers speak of a choice between two roads, and both have a price.", "The choice you make now will shape a whole year."]}, {"n": "The Hermit", "l": ["The Hermit says you need time alone, and that is not escape.", "The quiet you take will bring you the answer."]}, {"n": "Death", "l": ["Death does not speak of dying, it speaks of one thing ending and another beginning.", "Something will close its door, and do not grieve, what comes is wider."]}], "tarotClose": ["And so, {name}, the card said what it had to say, and you take what helps you.", "Remember, {name}: the card opens a door, and you are the one who walks through it.", "{name}, if the words touched something, it is because they were true, not because of magic.", "The reading is finished, {name}, but the story is still yours."]}, "de": {"signs": ["Widder", "Stier", "Zwillinge", "Krebs", "Löwe", "Jungfrau", "Waage", "Skorpion", "Schütze", "Steinbock", "Wassermann", "Fische"], "open": ["{name}, lass mich ruhig mit dir sprechen, ohne Lärm, über das, was kommt, und über das, wo du jetzt stehst.", "Vom ersten Moment an spüre ich, dass du fragst, weil du verstehen willst, nicht weil du schöne Worte hören willst. Seien wir ehrlich von Anfang an, {name}.", "{name}, ich sage dir, was ich sehe, und du nimmst, was dir hilft, und lässt, was nicht passt. So bleibt eine Lesung ehrlich.", "Manche öffnen das Buch und schliessen es. Du hast es geöffnet und gefragt. Das allein sagt viel über dich, {name}.", "Fangen wir bei einem kleinen Punkt an: du stehst zwischen etwas, das endete, und etwas, das noch nicht begonnen hat, und diese Lesung handelt von dieser Strecke.", "{name}, alles, was ich dir sage, baut auf deinem eigenen Datum auf, nicht auf Worten, die allen gesagt werden."], "signline": ["Du beginnst, bevor du zu viel nachdenkst, und das ist eine echte Stärke, aber sie braucht Weisheit, wenn die Entscheidung gross ist.", "Du baust langsam, und was du baust, bleibt, auch wenn sich die Welt um dich bewegt.", "Dein Kopf ist schneller als jeder im Raum, und du verstehst Menschen, bevor sie ihren Satz beenden.", "Dein Herz spürt den Raum, bevor ein Wort fällt, das ist ein Geschenk, aber es ermüdet dich, wenn du das Gewicht anderer trägst.", "In dir ist ein Licht, das einen Raum füllt, und wenn du dir vertraust, hält dich niemand auf.", "Du siehst das Detail, an dem alle vorbeigehen, das macht dich genau, und es nimmt dir deine Ruhe.", "Du wiegst alles ab, das macht dich gerecht, und es verzögert deine Entscheidungen zu lange.", "Du liest Menschen in einem Blick und sagst nicht alles, das macht dich stark und gleichzeitig allein.", "Du liebst den weiten Horizont, und Routine ermüdet dich mehr als jede schwere Arbeit.", "Du trägst Verantwortung, die grösser ist als dein Alter, du kommst an, aber der Weg ermüdet dich.", "Du denkst auf eine andere Weise, und das lässt Menschen ratlos zurück, bevor sie dich verstehen.", "Du fühlst mehr, als du zeigst, und du verzeihst schnell, aber du erinnerst dich an alles."], "elem": ["Deine Natur ist Feuer: sie startet mit Hitze und braucht etwas, das sie kühlt, wenn die Stunde spät wird.", "Deine Natur ist Erde: du wächst langsam, und du kommst an, weil du der Wiederholung nicht müde wirst.", "Deine Natur ist Luft: du denkst, du sprichst, du trägst Ideen, und du brauchst jemanden, der wirklich zuhört.", "Deine Natur ist Wasser: du fühlst alles, und das lässt dich Menschen besser verstehen als die meisten."], "tone": ["Deine erste Zahl spricht von jemandem, der gern allein beginnt und müde wird, wenn er auf andere warten muss.", "Deine Zahl spricht von einem Menschen, der neben anderen geht und ohne laute Stimme ankommt.", "Deine Zahl spricht von jemandem mit schönen Worten, der jetzt beenden muss, was er begonnen hat.", "Deine Zahl spricht von einem Menschen, der Ordnung liebt und verärgert ist, wenn Dinge ohne sie laufen.", "Deine Zahl spricht von jemandem, der Freiheit braucht und von Routine schneller müde wird als andere.", "Deine Zahl spricht von einem Herzen, das Menschen schützt, und das selbst jemanden braucht, der seinen Rücken deckt.", "Deine Zahl spricht von jemandem, der viel nachdenkt, und das lässt dich mehr verstehen, als du sagst.", "Deine Zahl spricht von einem Menschen, der Verantwortung trägt, der ankommt, aber unterwegs müde wird.", "Deine Zahl spricht von jemandem, der gibt, ohne zu zählen, und der selbst jemanden braucht, der gibt."], "love": ["{t} ist Liebe für dich keine Worte, sondern da zu sein. Und in letzter Zeit denkst du mehr, als du sprichst.", "In Beziehungen gibt es {t} eine Chance, mit etwas Altem Frieden zu schliessen, aber sie braucht einen kleinen Schritt von dir, nicht von der anderen Seite.", "{t} liebt das Herz ehrlich, aber etwas Kleines trübt es: du willst Bestätigung, und der andere will Raum.", "{t} wenn jemand in deinen Gedanken ist, wirken direkte Worte besser als Andeutungen, und das wirst du bald merken.", "In Herzenssachen bist du {t} an dem Punkt, genau zu wissen, was du willst, und sobald du es weisst, wirst du ruhiger.", "{t} bemerkt dich jemand in deiner Nähe mehr, als du erwartest, aber er wird nicht beginnen."], "work": ["Bei der Arbeit öffnet sich {t} etwas erneut, und du bist bereiter dafür, als du denkst.", "{t} ist die Müdigkeit, die du fühlst, kein Beweis für Versagen, sondern ein Beweis, dass du an etwas Wichtigem versuchst.", "Bei der Arbeit wird dich {t} jemand nach deiner Meinung fragen, nimm es ernst, denn diese Meinung wird etwas verändern.", "{t} wird eine kleine Entscheidung bei der Arbeit dir einen Monat Mühe sparen, aber sie braucht Mut von dir.", "{t} wenn etwas aufgeschoben wurde, ist jetzt die richtige Zeit, es zu beenden, denn die Chance öffnet sich einmal.", "{t} bei der Arbeit sind die Grenzen, die du nie gesetzt hast, jetzt ihre Zeit."], "money": ["Beim Geld ist {t} die Geschichte nicht die Zahl, sondern die Ordnung: eine kleine geordnete Ausgabe schlägt ein grosses Versprechen.", "{t} kommt ein kleiner Betrag zu dir zurück oder erreicht dich, aber verlass dich nicht darauf, bevor er da ist.", "{t} braucht eine finanzielle Entscheidung zwei Tage Nachdenken, nicht mehr, und dann handle ohne zurückzublicken.", "{t} verleihe nicht und leihe nicht, weil etwas wie eine Chance aussieht, die echte Chance beeilt sich nie."], "health": ["Bei der Gesundheit spricht {t} dein Körper leise: spätes Schlafen oder Essen zur falschen Stunde. Höre, bevor er die Stimme hebt.", "{t} ruhe deinen Kopf zehn Minuten ohne Telefon, das gibt mehr Energie als Kaffee.", "{t} wenn es einen kleinen Schmerz gibt, den du ignorierst, ist jetzt die Zeit, ihm Aufmerksamkeit zu geben.", "{t} ist deine Energie am Morgen besser, also lege das, wovor du Angst hast, an den Anfang des Tages.", "{t} wird ein halbstündiger Spaziergang deine Stimmung mehr verändern als alles, was jemand zu dir sagt."], "days": ["{t} wird ein Tag schwer beginnen und leicht enden, beurteile den Tag nicht nach seiner ersten Stunde.", "{t} erreicht dich eine Nachricht von jemandem weit weg, eine kleine Nachricht, die grosse Dinge ordnet.", "{t} wird eine Begegnung oder ein Gespräch etwas aus der Vergangenheit zurückbringen, und diesmal sprichst du anders.", "{t} wird eine Verzögerung kommen, und sie ist zu deinem Vorteil, denn sie bewahrt dich vor einer hastigen Entscheidung.", "{t} wird dich jemand um Hilfe bitten, hilf, aber mit Grenzen, und die Grenzen schützen die Beziehung.", "{t} wird eine kleine Chance schnell vorbeigehen, wenn du sie spürst, lass sie nicht für morgen."], "watch": ["Sei {t} vorsichtig mit einem Wort, das zu schnell gesagt wird, denn es wird falsch verstanden.", "{t} versprich nichts, von dem du nicht sicher bist, dass du es tun kannst, ein gebrochenes Versprechen bricht grosses Vertrauen.", "{t} vermeide eine Entscheidung im Zorn, Zorn macht alles grösser.", "{t} wird jemand über dich sprechen, erkläre nicht zu viel, zu viel Klarheit verwirrt.", "{t} gib nichts aus, nur weil es angeboten wird, die echte Chance wartet."], "close": ["{name}, eine Lesung ist kein Urteil, sie ist Licht. Du entscheidest, wohin du gehst.", "Genau jetzt, {name}, schuldest du nur Ehrlichkeit dir selbst, der Rest ordnet sich.", "{name}, wenn du eines mitnimmst: beeile dich nicht, und vergiss nicht, dass du es verdienst.", "{name}, die kommenden Tage halten mehr Gutes, als du erwartest, aber sie verlangen eine Woche Geduld.", "{name}, du bist stärker als das Letzte, das dich müde gemacht hat, und das ist keine Schmeichelei, dein Datum zeigt es.", "Die Worte sind fertig, {name}, und du wirst mit eigenen Augen sehen, dass sie genauer waren, als du erwartet hast."], "tarotIntro": ["{name}, schauen wir die Karte an, die du gewählt hast, und keine Sorge, jede Karte spricht von etwas, das du schon fühlst.", "Eine Karte gibt kein Urteil, sie gibt eine Richtung. Und du hast sie gewählt, ohne zu wissen, was in ihr ist, {name}.", "{name}, diese Karte spricht von etwas, das jetzt mit dir geschieht, und du erkennst dich ab der ersten Zeile.", "Atme, {name}, die Karte ist offen, und die Worte sind jetzt zwischen dir und mir."], "cards": [{"n": "Die Sonne", "l": ["Die Sonne sagt, dass etwas ins Licht kommt, und das wird dich erleichtern.", "Was verborgen war, kommt hervor, und du wirst ruhen, wenn du es klar siehst."]}, {"n": "Der Mond", "l": ["Der Mond spricht von etwas, das noch nicht klar ist, und du fühlst es mehr, als du es weisst.", "Triff diese Tage keine grosse Entscheidung, warte, bis es sich klärt."]}, {"n": "Der Stern", "l": ["Der Stern trägt echte Hoffnung, keine Illusion.", "Etwas, an das du nicht mehr geglaubt hast, erscheint wieder, leise."]}, {"n": "Das Rad", "l": ["Das Rad sagt, dass Veränderung schnell kommt, und du bist ein Teil davon.", "Was sich verändert, kehrt nicht zurück wie es war, und das ist gut."]}, {"n": "Die Gerechtigkeit", "l": ["Die Gerechtigkeit spricht von einem Ausgleich, der geschehen muss, und du bist der, der ihn macht.", "Etwas muss ehrlich geklärt werden, nicht aus Höflichkeit."]}, {"n": "Die Kraft", "l": ["Die Kraft sagt, du bist stärker als du denkst, und der Beweis ist, dass du noch stehst.", "Wovor du Angst hast, wird kleiner, wenn du ihm begegnest."]}, {"n": "Der Turm", "l": ["Der Turm spricht von etwas, das bricht, damit es repariert werden kann, und das ist keine Strafe.", "Eine harte Veränderung öffnet einen besseren Ort."]}, {"n": "Die Liebenden", "l": ["Die Liebenden sprechen von einer Wahl zwischen zwei Wegen, und beide haben einen Preis.", "Die Wahl, die du jetzt triffst, bestimmt ein ganzes Jahr."]}, {"n": "Der Eremit", "l": ["Der Eremit sagt, du brauchst Zeit allein, und das ist keine Flucht.", "Die Ruhe, die du nimmst, bringt dir die Antwort."]}, {"n": "Der Tod", "l": ["Der Tod spricht nicht von Sterben, er spricht von einem Ende und einem Anfang.", "Etwas schliesst seine Tür, und sei nicht traurig, was kommt, ist weiter."]}], "tarotClose": ["Und so, {name}, hat die Karte gesagt, was sie zu sagen hatte, und du nimmst, was dir hilft.", "Denk daran, {name}: die Karte öffnet eine Tür, und du bist der, der hindurchgeht.", "{name}, wenn die Worte etwas berührt haben, dann weil sie wahr waren, nicht wegen Magie.", "Die Lesung ist fertig, {name}, aber die Geschichte gehört noch dir."]}};
+/* ================= UI STRINGS ================= */
+var UI={
+ar:{dir:"rtl",tag:"قراءة الأبراج والتاروت · ELIAS SPIRIT",
+ gTitle:"اسمك وتاريخ ميلادك، وإلياس بيقرأ لك",
+ start:"بلش القراءة",
+ gText:"قراءة شخصية مبنية على تاريخ ميلادك إنت، يومية وأسبوعية وشهرية، وسحب ورقة تاروت مع شرح كامل.",
+ note:"كل شي مجاني بالكامل وما في أي دفع. القراءة بتتغير كل يوم، وبتختلف من زائر لزائر.",
+ fTitle:"اكتب اسمك أو اسم مستعار وتاريخ ميلادك",
+ lName:"الاسم أو الاسم المستعار",phName:"مثلاً: سمير",
+ lDob:"تاريخ الميلاد: اليوم، الشهر، السنة",
+ fGo:"افتح قراءتي",errName:"اكتب اسم أو اسم مستعار",errDate:"تاريخ الميلاد مو صحيح",
+ tabToday:"قراءة اليوم",tabWeek:"هالأسبوع",tabMonth:"هالشهر",tabTarot:"ورقة التاروت",
+ watch:"شاهد واسمع",heroSub:"إلياس عم يقرأ لك شخصياً",
+ lblSign:"برجك",lblBorn:"مواليد",lblCard:"الورقة",pick:"نقي ورقة من هالثلاث",
+ tarotTxt:"إلياس حاطط ثلاث أوراق مقلوبة. نقي وحدة منهن، وهو بيفرجيك الورقة ويشرحلك كل شي عنها.",
+ cardNote:"الورقة اللي نقيها",again:"نقي من جديد",sep:"قراءة إلياس",
+ cinTitle:"إلياس عم يقرأ لك",play:"تشغيل",pause:"إيقاف",close:"إغلاق",
+ foot:"كل القراءات مجانية بالكامل. توقعات شخصية من إلياس سبيريت.",
+ dayWords:{d:"اليوم",w:"هالأسبوع",m:"هالشهر"},
+ tToday:"قراءة اليوم",tWeek:"قراءة هالأسبوع",tMonth:"قراءة هالشهر"},
+en:{dir:"ltr",tag:"HOROSCOPE & TAROT · ELIAS SPIRIT",
+ gTitle:"Your name and birth date, and Elias reads for you",
+ start:"Start the reading",
+ gText:"A personal reading built on your own birth date: daily, weekly and monthly, plus a tarot card with a full explanation.",
+ note:"Everything is completely free and nothing is charged. The reading changes every day and differs from one visitor to another.",
+ fTitle:"Write your name or a nickname, and your birth date",
+ lName:"Name or nickname",phName:"For example: Sam",
+ lDob:"Birth date: day, month, year",
+ fGo:"Open my reading",errName:"Write a name or nickname",errDate:"That birth date is not valid",
+ tabToday:"Today",tabWeek:"This week",tabMonth:"This month",tabTarot:"Tarot card",
+ watch:"Watch and listen",heroSub:"Elias is reading for you personally",
+ lblSign:"Your sign",lblBorn:"Born",lblCard:"The card",pick:"Pick one of these three",
+ tarotTxt:"Elias has placed three cards face down. Pick one, and he will show you the card and explain everything about it.",
+ cardNote:"The card you picked",again:"Draw again",sep:"Elias reading",
+ cinTitle:"Elias is reading for you",play:"Play",pause:"Pause",close:"Close",
+ foot:"All readings are completely free. Personal predictions from Elias Spirit.",
+ dayWords:{d:"today",w:"this week",m:"this month"},
+ tToday:"Today's reading",tWeek:"This week's reading",tMonth:"This month's reading"},
+de:{dir:"ltr",tag:"HOROSKOP & TAROT · ELIAS SPIRIT",
+ gTitle:"Dein Name und Geburtsdatum, und Elias liest für dich",
+ start:"Lesung starten",
+ gText:"Eine persönliche Lesung auf Basis deines eigenen Geburtsdatums: täglich, wöchentlich und monatlich, dazu eine Tarotkarte mit voller Erklärung.",
+ note:"Alles ist völlig kostenlos und nichts wird verrechnet. Die Lesung ändert sich täglich und unterscheidet sich von Besucher zu Besucher.",
+ fTitle:"Schreib deinen Namen oder ein Pseudonym und dein Geburtsdatum",
+ lName:"Name oder Pseudonym",phName:"Zum Beispiel: Sam",
+ lDob:"Geburtsdatum: Tag, Monat, Jahr",
+ fGo:"Meine Lesung öffnen",errName:"Schreib einen Namen oder ein Pseudonym",errDate:"Dieses Geburtsdatum ist nicht gültig",
+ tabToday:"Heute",tabWeek:"Diese Woche",tabMonth:"Dieser Monat",tabTarot:"Tarotkarte",
+ watch:"Ansehen und hören",heroSub:"Elias liest persönlich für dich",
+ lblSign:"Dein Zeichen",lblBorn:"Geboren",lblCard:"Die Karte",pick:"Wähle eine von diesen drei",
+ tarotTxt:"Elias hat drei Karten verdeckt gelegt. Wähle eine, und er zeigt dir die Karte und erklärt alles darüber.",
+ cardNote:"Die Karte, die du gewählt hast",again:"Neu ziehen",sep:"Elias liest",
+ cinTitle:"Elias liest für dich",play:"Start",pause:"Pause",close:"Schliessen",
+ foot:"Alle Lesungen sind völlig kostenlos. Persönliche Vorhersagen von Elias Spirit.",
+ dayWords:{d:"heute",w:"diese Woche",m:"diesen Monat"},
+ tToday:"Lesung für heute",tWeek:"Lesung für diese Woche",tMonth:"Lesung für diesen Monat"}
+};
+var MONS={
+ar:["كانون الثاني","شباط","آذار","نيسان","أيار","حزيران","تموز","آب","أيلول","تشرين الأول","تشرين الثاني","كانون الأول"],
+en:["January","February","March","April","May","June","July","August","September","October","November","December"],
+de:["Januar","Februar","März","April","Mai","Juni","Juli","August","September","Oktober","November","Dezember"]
+};
+var L="ar", P=null, TAB="today", READ={}, TAROT=null, TARREAD=null;
+
+/* ================= CORE HELPERS ================= */
+function $(id){return document.getElementById(id);}
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;");}
+function h32(s){var h=2166136261,i;for(i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619);}return h>>>0;}
+function rngOf(seed){var a=seed>>>0;return function(){a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return ((t^t>>>14)>>>0)/4294967296;};}
+function pick(arr,R){return arr[Math.floor(R()*arr.length)%arr.length];}
+function capUp(s){return String(s).replace(/^([a-z\u00e0-\u00ff])/,function(m){return m.toUpperCase();});}
+function fmt(s,map){return String(s).replace(/\{(\w+)\}/g,function(m,k){return (map[k]!==undefined?map[k]:m);});}
+function signIndex(d,m){
+ var cut=[20,19,21,20,21,21,23,23,23,23,22,22];
+ var i=m-1;
+ if(d<cut[i]) i=(i+11)%12; else i=(i+1)%12;
+ return i; /* 0=Aries ... */
+}
+function rootOf(y,m,d){var s=String(y)+String(m)+String(d),i,n=0;for(i=0;i<s.length;i++)n+=+s[i];while(n>9){var t=0;while(n>0){t+=n%10;n=Math.floor(n/10);}n=t;}return n;}
+function todayKey(){var d=new Date();return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate();}
+function weekKey(){var d=new Date();var on=new Date(d.getFullYear(),0,1);var w=Math.ceil(((d-on)/86400000+on.getDay()+1)/7);return d.getFullYear()+"-W"+w;}
+function monthKey(){var d=new Date();return d.getFullYear()+"-"+(d.getMonth()+1);}
+
+/* ================= READING ================= */
+function buildReading(scope){
+ var c=CONTENT[L], dw=UI[L].dayWords;
+ var t= scope==="today"?dw.d : scope==="week"?dw.w : dw.m;
+ var salt="scope:"+scope+"|"+(scope==="today"?todayKey():scope==="week"?weekKey():monthKey());
+ var R=rngOf(h32(P.name+"|"+P.key+"|"+salt));
+ var map={name:P.name,t:t,sign:c.signs[P.sign]};
+ var paras=[pick(c.open,R), c.signline[P.sign], pick(c.tone,R), pick(c.love,R), pick(c.work,R)];
+ if(scope!=="today") paras.push(pick(c.money,R));
+ if(scope!=="week") paras.push(c.elem[P.elem]);
+ if(scope==="month") paras.push(pick(c.health,R));
+ paras.push(pick(c.days,R), pick(c.watch,R), pick(c.close,R));
+ var out=[],i;
+ for(i=0;i<paras.length;i++) out.push(capUp(fmt(paras[i],map)));
+ return out;
+}
+function readingHTML(paras){
+ var h='<div class="read">',i;
+ for(i=0;i<paras.length;i++) h+='<p'+(i===0?' class="lead"':'')+'>'+esc(paras[i])+'</p>';
+ return h+'</div>';
+}
+
+/* ================= TAROT ================= */
+function drawTarot(){
+ var c=CONTENT[L];
+ var R=rngOf(h32(P.name+"|"+P.key+"|tarot|"+todayKey()));
+ var idx=[],i,n;
+ while(idx.length<3){ n=Math.floor(R()*c.cards.length); if(idx.indexOf(n)<0) idx.push(n); }
+ TAROT=idx; TARREAD=null;
+ if(TAB==="tarot") renderTarot();
+}
+function tarotReading(ci){
+ var c=CONTENT[L], dw=UI[L].dayWords;
+ var R=rngOf(h32(P.name+"|"+P.key+"|tarpick:"+ci+"|"+todayKey()));
+ var card=c.cards[ci], map={name:P.name,t:dw.d,sign:c.signs[P.sign]};
+ var paras=[pick(c.tarotIntro,R), card.l[0], card.l[1], pick(c.love,R), pick(c.work,R), pick(c.days,R), pick(c.tarotClose,R)];
+ var out=[],i; for(i=0;i<paras.length;i++) out.push(capUp(fmt(paras[i],map)));
+ return {name:card.n, paras:out};
+}
+
+/* ================= RENDER ================= */
+function setLang(l){
+ L=l;
+ document.documentElement.lang=l;
+ document.documentElement.dir=UI[l].dir;
+ $("tagline").textContent=UI[l].tag;
+ $("gTitle").textContent=UI[l].gTitle;
+ $("gText").textContent=UI[l].gText;
+ $("gNote").textContent=UI[l].note;
+ $("gGo").textContent=UI[l].start;
+ $("fTitle").textContent=UI[l].fTitle;
+ $("lName").textContent=UI[l].lName;
+ $("fName").placeholder=UI[l].phName;
+ $("lDob").textContent=UI[l].lDob;
+ $("fGo").textContent=UI[l].fGo;
+ $("fNote").textContent=UI[l].note;
+ $("watchTx").textContent=UI[l].watch;
+ $("heroSub").textContent=UI[l].heroSub;
+ $("cinTitle").textContent=UI[l].cinTitle;
+ $("phtClose").setAttribute("aria-label",UI[l].close);
+ buildMonths();
+ markLang();
+ if(P){
+  READ={today:buildReading("today"),week:buildReading("week"),month:buildReading("month")};
+  if(TARREAD && TARREAD.ci!==undefined){
+   var tr=tarotReading(TAROT[TARREAD.ci]); tr.ci=TARREAD.ci; tr.name=CONTENT[l].cards[TAROT[TARREAD.ci]].n; TARREAD=tr;
+  }
+  renderHead(); renderTabs(); renderPanel();
+ }
+}
+function markLang(){
+ var a=document.querySelectorAll(".langs button"),i;
+ for(i=0;i<a.length;i++) a[i].className=(a[i].getAttribute("data-l")===L?"on":"");
+}
+function buildMonths(){
+ var s=$("fMon"),i,cur=s.value;
+ s.innerHTML="";
+ for(i=0;i<12;i++){ var o=document.createElement("option"); o.value=String(i+1); o.textContent=MONS[L][i]; s.appendChild(o); }
+ s.value=cur||"1";
+}
+function renderHead(){
+ $("pName").textContent=P.name;
+ var c=CONTENT[L];
+ $("pSub").textContent=UI[L].lblSign+": "+c.signs[P.sign]+" · "+UI[L].lblBorn+": "+P.d+" "+MONS[L][P.m-1]+" "+P.y;
+}
+function renderTabs(){
+ var t=$("tabs"), list=[["today",UI[L].tabToday],["week",UI[L].tabWeek],["month",UI[L].tabMonth],["tarot",UI[L].tabTarot]];
+ var h="",i;
+ for(i=0;i<list.length;i++) h+='<button data-t="'+list[i][0]+'"'+(TAB===list[i][0]?' class="on"':'')+'>'+esc(list[i][1])+'</button>';
+ t.innerHTML=h;
+ var bs=t.querySelectorAll("button");
+ for(i=0;i<bs.length;i++) bs[i].addEventListener("click",function(){ TAB=this.getAttribute("data-t"); renderTabs(); renderPanel(); window.scrollTo({top:0,behavior:"smooth"}); });
+}
+function renderPanel(){
+ var p=$("panel"), c=CONTENT[L];
+ if(TAB==="tarot"){ renderTarot(); return; }
+ var scope=TAB, title= scope==="today"?UI[L].tToday: scope==="week"?UI[L].tWeek: UI[L].tMonth;
+ var badge='<div class="signBadge">'+esc(UI[L].lblSign)+": "+esc(c.signs[P.sign])+"</div>";
+ p.innerHTML='<div class="rTitle"><b>'+esc(title)+'</b><span></span></div>'+badge+readingHTML(READ[scope]);
+}
+function renderTarot(){
+ var p=$("panel"), c=CONTENT[L], h, i;
+ h='<div class="rTitle"><b>'+esc(UI[L].tabTarot)+'</b><span></span></div>';
+ h+='<p class="ttxt">'+esc(TARREAD?UI[L].cardNote:UI[L].tarotTxt)+'</p>';
+ h+='<div class="cards" id="cards">';
+ for(i=0;i<3;i++){
+  var on=TARREAD && TARREAD.ci===i, dim=TARREAD && !on;
+  h+='<div class="tc'+(on?' done':'')+(dim?' dim':'')+'" data-i="'+i+'"><span class="cn">'+(on?esc(TARREAD.name):"✦")+'</span></div>';
+ }
+ h+='</div>';
+ if(TARREAD){
+  h+='<div id="tread">'+readingHTML(TARREAD.paras)+'</div>';
+  h+='<div style="margin-top:16px"><button class="cta" id="againBtn">'+esc(UI[L].again)+'</button></div>';
+ }
+ p.innerHTML=h;
+ var cs=p.querySelectorAll(".tc");
+ for(i=0;i<cs.length;i++){
+  cs[i].addEventListener("click",function(){
+   if(TARREAD) return;
+   var ci=+this.getAttribute("data-i"), node=this;
+   var f=document.createElement("div"); f.className="flip"; node.appendChild(f);
+   var self=this;
+   setTimeout(function(){
+    var tr=tarotReading(TAROT[ci]); tr.ci=ci; tr.name=CONTENT[L].cards[TAROT[ci]].n;
+    TARREAD=tr; TARREAD.name=CONTENT[L].cards[TAROT[ci]].n;
+    renderTarot();
+   },320);
+  });
+ }
+ var ag=$("againBtn"); if(ag) ag.addEventListener("click",function(){ drawTarot(); });
+}
+
+/* ================= CINEMA + VOICE ================= */
+var CIN={paras:[],idx:0,on:false,paused:false,utt:null,timer:null,sec:0};
+function splitSent(t){ return t; }
+function openCin(paras,title){
+ CIN.paras=paras; CIN.idx=0; CIN.on=true; CIN.paused=false;
+ $("cin").classList.add("on");
+ $("playBtn").textContent=UI[L].pause;
+ if(title) $("cinTitle").textContent=title;
+ var cap=$("capTxt"), h="", i;
+ for(i=0;i<paras.length;i++) h+='<p data-i="'+i+'">'+esc(paras[i])+'</p>';
+ cap.innerHTML=h;
+ $("barIn").style.width="0%";
+ startPara(0);
+}
+function closeCin(){
+ CIN.on=false; CIN.paused=false; stopVoice();
+ $("cin").classList.remove("on");
+}
+function stopVoice(){
+ try{ if(window.speechSynthesis) window.speechSynthesis.cancel(); }catch(e){}
+ if(CIN.timer){ clearTimeout(CIN.timer); CIN.timer=null; }
+}
+function startPara(i){
+ if(!CIN.on) return;
+ stopVoice();
+ var ps=$("capTxt").querySelectorAll("p");
+ if(i>=CIN.paras.length){ $("barIn").style.width="100%"; return; }
+ CIN.idx=i;
+ var k;
+ for(k=0;k<ps.length;k++){ ps[k].className = k<i?"done":(k===i?"on":""); }
+ try{ ps[i].scrollIntoView({block:"center",behavior:"smooth"}); }catch(e){}
+ $("barIn").style.width=Math.round(((i+1)/CIN.paras.length)*100)+"%";
+ var text=CIN.paras[i];
+ var words=text.split(/\s+/).length;
+ var estMs=Math.max(2600, words*430);
+ var t0=Date.now();
+ var advanced=false;
+ function next(){ if(advanced) return; advanced=true; if(CIN.on && !CIN.paused) startPara(i+1); }
+ function earlyNext(){
+  var el=Date.now()-t0;
+  if(el < estMs*0.4){ if(CIN.timer) clearTimeout(CIN.timer); CIN.timer=setTimeout(next, Math.max(600, estMs-el)); }
+  else next();
+ }
+ try{
+  if(window.speechSynthesis && window.SpeechSynthesisUtterance){
+   var u=new SpeechSynthesisUtterance(text);
+   u.lang = L==="ar"?"ar-SA":L==="de"?"de-DE":"en-US";
+   u.rate=.94; u.pitch=1;
+   u.onend=earlyNext; u.onerror=earlyNext;
+   CIN.utt=u;
+   window.speechSynthesis.speak(u);
+   CIN.timer=setTimeout(next, estMs*1.9);
+  }else{
+   CIN.timer=setTimeout(next, estMs);
+  }
+ }catch(e){ CIN.timer=setTimeout(next, estMs); }
+}
+function togglePlay(){
+ if(!CIN.on) return;
+ if(CIN.paused){ CIN.paused=false; $("playBtn").textContent=UI[L].pause; startPara(CIN.idx); }
+ else{ CIN.paused=true; stopVoice(); $("playBtn").textContent=UI[L].play; $("barIn").style.width=$("barIn").style.width; }
+}
+
+/* ================= FLOW ================= */
+function startApp(){
+ var name=$("fName").value.trim(), d=+$("fDay").value, m=+$("fMon").value, y=+$("fYear").value;
+ $("fErr").textContent="";
+ if(!name){ $("fErr").textContent=UI[L].errName; return; }
+ var dt=new Date(y,m-1,d), now=new Date();
+ if(!d||!m||!y|| dt.getDate()!==d || dt.getMonth()!==m-1 || y<1920 || y>now.getFullYear()-5){ $("fErr").textContent=UI[L].errDate; return; }
+ P={name:name,d:d,m:m,y:y,sign:signIndex(d,m),root:rootOf(y,m,d),key:y+"-"+m+"-"+d};
+ P.elem=[0,1,2,3][P.sign%4];
+ READ={today:buildReading("today"),week:buildReading("week"),month:buildReading("month")};
+ $("gate").style.display="none";
+ $("formWrap").classList.add("hide");
+ $("app").classList.remove("hide");
+ TAB="today";
+ renderHead(); renderTabs(); renderPanel(); drawTarot();
+ window.scrollTo({top:0});
+}
+window.addEventListener("DOMContentLoaded",function(){
+ setLang("ar");
+ var bs=document.querySelectorAll(".langs button"), i;
+ for(i=0;i<bs.length;i++) bs[i].addEventListener("click",function(){ setLang(this.getAttribute("data-l")); });
+ $("fGo").addEventListener("click",startApp);
+ $("gGo").addEventListener("click",function(){ $("gate").style.display="none"; $("formWrap").classList.remove("hide"); $("fName").focus(); window.scrollTo({top:0}); });
+ $("fName").addEventListener("keydown",function(e){ if(e.key==="Enter") startApp(); });
+ $("watchBtn").addEventListener("click",function(){
+  if(TAB==="tarot" && TARREAD){ openCin(TARREAD.paras, UI[L].cinTitle); return; }
+  var sc=TAB==="today"?"today":TAB==="week"?"week":"month";
+  openCin(READ[sc], UI[L].cinTitle);
+ });
+ $("playBtn").addEventListener("click",togglePlay);
+ $("phtClose").addEventListener("click",closeCin);
+ $("cin").addEventListener("click",function(e){ if(e.target===this) closeCin(); });
+ document.addEventListener("keydown",function(e){ if(e.key==="Escape" && CIN.on) closeCin(); });
+});
+
+</script>
+</body>
+</html>
